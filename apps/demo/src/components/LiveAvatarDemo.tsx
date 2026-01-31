@@ -71,19 +71,6 @@ export const LiveAvatarDemo = () => {
               {"Error getting session token: " + error}
             </div>
           )}
-          <button
-            onClick={() => handleStartFullSession(false)}
-            className="w-fit bg-white text-black px-4 py-2 rounded-md"
-          >
-            Start Full Avatar Session
-          </button>
-
-          <button
-            onClick={() => handleStartFullSession(true)}
-            className="w-fit bg-white text-black px-4 py-2 rounded-md"
-          >
-            Start Full Avatar Session (Push To Talk)
-          </button>
 
           <button
             onClick={handleStartCustom}
