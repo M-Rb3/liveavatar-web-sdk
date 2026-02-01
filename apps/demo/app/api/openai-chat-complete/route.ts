@@ -6,11 +6,7 @@ const SYSTEM_PROMPT =
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const {
-      message,
-      model = "gpt-4o-mini",
-      system_prompt = SYSTEM_PROMPT,
-    } = body;
+    const { message, sessionId } = body;
 
     if (!message) {
       return new Response(JSON.stringify({ error: "message is required" }), {
@@ -34,16 +30,16 @@ export async function POST(request: Request) {
     }
 
     // Call OpenAI API
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    const res = await fetch("https://rakdao12.app.n8n.cloud/webhook/heygen-generate", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${OPENAI_API_KEY}`,
+        // Authorization: `Bearer ${OPENAI_API_KEY}`,
       },
       body: JSON.stringify({
-        model,
+        sessionId,
         messages: [
-          { role: "system", content: system_prompt },
+          // { role: "system", content: system_prompt },
           { role: "user", content: message },
         ],
       }),
@@ -67,8 +63,8 @@ export async function POST(request: Request) {
     }
 
     const data = await res.json();
-    const response = data.choices[0].message.content;
-
+    const response = data[0].output;
+    console.log(response);
     return new Response(JSON.stringify({ response }), {
       status: 200,
       headers: {

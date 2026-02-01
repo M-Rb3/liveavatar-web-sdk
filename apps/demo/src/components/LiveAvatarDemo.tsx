@@ -8,31 +8,9 @@ export type SessionMode = "FULL" | "FULL_PTT" | "CUSTOM";
 
 export const LiveAvatarDemo = () => {
   const [sessionToken, setSessionToken] = useState("");
-  const [mode, setMode] = useState<SessionMode>("FULL");
+  const [mode, setMode] = useState<SessionMode>("CUSTOM");
   const [error, setError] = useState<string | null>(null);
 
-  const handleStartFullSession = async (pushToTalk: boolean = false) => {
-    try {
-      const res = await fetch("/api/start-session", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ pushToTalk }),
-      });
-      if (!res.ok) {
-        const error = await res.json();
-        console.error("Failed to start full session", error);
-        setError(error.error);
-        return;
-      }
-      const { session_token } = await res.json();
-      setSessionToken(session_token);
-      setMode(pushToTalk ? "FULL_PTT" : "FULL");
-    } catch (error: unknown) {
-      setError((error as Error).message);
-    }
-  };
 
   const handleStartCustom = async () => {
     const res = await fetch("/api/start-custom-session", {

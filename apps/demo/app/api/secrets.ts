@@ -13,5 +13,5 @@ export const CONTEXT_ID = "d9484f36-9b18-4b43-85ef-9f1be5c82233";
 export const LANGUAGE = "en";
 
 // CUSTOM MODE Customizations
-export const ELEVENLABS_API_KEY = "YOUR_ELEVENLABS_API_KEY";
+export const ELEVENLABS_API_KEY = process.env.NEXT_PUBLIC_ELEVENLABS_API_KEY || "";
 export const OPENAI_API_KEY = "YOUR_OPENAI_API_KEY";

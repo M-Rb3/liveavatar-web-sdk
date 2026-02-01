@@ -51,8 +51,6 @@ const LiveAvatarSessionComponent: React.FC<{
     stop,
     mute,
     unmute,
-    startPushToTalk,
-    stopPushToTalk,
   } = useVoiceChat();
 
   // For useAvatarActions, treat FULL_PTT as FULL since they share the same API
@@ -120,27 +118,6 @@ const LiveAvatarSessionComponent: React.FC<{
     </>
   );
 
-  const PushToTalkComponents = (
-    <div className="flex flex-row items-center justify-center gap-4">
-      <Button
-        onClick={() => {
-          startListening();
-          startPushToTalk();
-        }}
-      >
-        Start Push to Talk
-      </Button>
-      <Button
-        onClick={() => {
-          stopPushToTalk();
-          stopListening();
-        }}
-      >
-        Stop Push to Talk
-      </Button>
-    </div>
-  );
-
   return (
     <div className="w-[1080px] max-w-full h-full flex flex-col items-center justify-center gap-4 py-4">
       <div className="relative w-full aspect-video overflow-hidden flex flex-col items-center justify-center">
@@ -165,7 +142,6 @@ const LiveAvatarSessionComponent: React.FC<{
         )}
         <p>Avatar talking: {isAvatarTalking ? "true" : "false"}</p>
         {mode === "FULL" && VoiceChatComponents}
-        {mode === "FULL_PTT" && PushToTalkComponents}
         <Button
           onClick={() => {
             keepAlive();

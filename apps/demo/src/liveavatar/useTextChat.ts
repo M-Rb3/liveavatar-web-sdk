@@ -11,7 +11,10 @@ export const useTextChat = (mode: "FULL" | "CUSTOM") => {
       } else if (mode === "CUSTOM") {
         const response = await fetch("/api/openai-chat-complete", {
           method: "POST",
-          body: JSON.stringify({ message }),
+          body: JSON.stringify({
+          message,
+          sessionId: sessionRef.current?.sessionId ?? undefined,
+        }),
         });
         const { response: chatResponseText } = await response.json();
         const res = await fetch("/api/elevenlabs-text-to-speech", {
