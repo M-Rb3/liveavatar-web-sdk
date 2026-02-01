@@ -7,7 +7,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-zinc-900 flex flex-col min-h-screen text-white justify-center items-center">
+      <body className="min-h-screen bg-slate-100 antialiased">
         {children}
       </body>
     </html>
