@@ -137,11 +137,11 @@ const LiveAvatarSessionComponent: React.FC<{
       <div className="w-full h-full flex flex-col items-center justify-center gap-4">
         <p>Session state: {sessionState}</p>
         <p>Connection quality: {connectionQuality}</p>
-        {(mode === "FULL" || mode === "FULL_PTT") && (
+        {(mode === "FULL" || mode === "FULL_PTT" || mode === "CUSTOM") && (
           <p>User talking: {isUserTalking ? "true" : "false"}</p>
         )}
         <p>Avatar talking: {isAvatarTalking ? "true" : "false"}</p>
-        {mode === "FULL" && VoiceChatComponents}
+        {(mode === "FULL" || mode === "CUSTOM") && VoiceChatComponents}
         <Button
           onClick={() => {
             keepAlive();

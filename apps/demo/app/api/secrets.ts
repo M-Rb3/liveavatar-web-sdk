@@ -15,3 +15,10 @@ export const LANGUAGE = "en";
 // CUSTOM MODE Customizations
 export const ELEVENLABS_API_KEY = process.env.NEXT_PUBLIC_ELEVENLABS_API_KEY || "";
 export const OPENAI_API_KEY = "YOUR_OPENAI_API_KEY";
+
+// Optional: use your own LiveKit for CUSTOM mode (voice input).
+// If set, these are sent when creating the CUSTOM session token.
+// Leave empty to use HeyGen-hosted LiveKit (if the API returns livekit_url/token in the session start response).
+export const LIVEKIT_URL = process.env.LIVEKIT_URL || "";
+export const LIVEKIT_ROOM = process.env.LIVEKIT_ROOM || "";
+export const LIVEKIT_CLIENT_TOKEN = process.env.LIVEKIT_CLIENT_TOKEN || "";

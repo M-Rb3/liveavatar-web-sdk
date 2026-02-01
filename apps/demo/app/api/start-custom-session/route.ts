@@ -1,9 +1,22 @@
-import { API_KEY, API_URL, AVATAR_ID, IS_SANDBOX } from "../secrets";
+import {
+  API_KEY,
+  API_URL,
+  AVATAR_ID,
+  IS_SANDBOX,
+  LIVEKIT_URL,
+  LIVEKIT_ROOM,
+  LIVEKIT_CLIENT_TOKEN,
+} from "../secrets";
 
 export async function POST() {
   let session_token = "";
   let session_id = "";
   try {
+    const hasLiveKitConfig =
+      Boolean(LIVEKIT_URL) &&
+      Boolean(LIVEKIT_ROOM) &&
+      Boolean(LIVEKIT_CLIENT_TOKEN);
+
     const res = await fetch(`${API_URL}/v1/sessions/token`, {
       method: "POST",
       headers: {
@@ -14,6 +27,13 @@ export async function POST() {
         mode: "CUSTOM",
         avatar_id: AVATAR_ID,
         is_sandbox: IS_SANDBOX,
+        ...(hasLiveKitConfig && {
+          livekit_config: {
+            livekit_url: LIVEKIT_URL,
+            livekit_room: LIVEKIT_ROOM,
+            livekit_client_token: LIVEKIT_CLIENT_TOKEN,
+          },
+        }),
       }),
     });
     if (!res.ok) {
