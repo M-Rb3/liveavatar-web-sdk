@@ -75,16 +75,10 @@ export const LiveAvatarDemo = () => {
         </div>
       )}
 
-      {/* Popup: avatar + overlay controls */}
+      {/* Popup: avatar + overlay controls (click outside does not close) */}
       {popupOpen && sessionToken && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-          onClick={(e) => e.target === e.currentTarget && onSessionStopped()}
-        >
-          <div
-            className="relative flex h-full max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-slate-900 shadow-2xl ring-1 ring-slate-700/50"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div className="relative flex h-full max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-slate-900 shadow-2xl ring-1 ring-slate-700/50">
             <button
               type="button"
               onClick={onSessionStopped}
